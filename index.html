@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Giridhar | Portfolio</title>
+
+<style>
+/* ================= THEME VARIABLES ================= */
+:root{
+  --bg1:#020210;
+  --bg2:#05051a;
+  --accent:#ff2e5b;
+  --accent2:#6de2ff;
+  --glass:rgba(255,255,255,0.06);
+  --text:#ffffff;
+  --muted:#cbd5e1;
+}
+
+/* ================= BASE ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:system-ui,Segoe UI,sans-serif;
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ================= GALAXY SPACE BACKGROUND ================= */
+.space{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(1200px 800px at 30% 40%, rgba(120,80,255,.18), transparent 60%),
+    radial-gradient(900px 700px at 70% 60%, rgba(255,80,140,.22), transparent 55%),
+    radial-gradient(600px 500px at 50% 50%, rgba(80,200,255,.25), transparent 50%),
+    linear-gradient(180deg, #020210, #040418 60%, #020210);
+  overflow:hidden;
+}
+
+/* FAR STARS */
+.space::before{
+  content:"";
+  position:absolute;
+  inset:-200%;
+  background:
+    radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 25% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 40% 40%, #6de2ff, transparent),
+    radial-gradient(1px 1px at 60% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 30%, #fff, transparent);
+  background-size:300px 300px;
+  opacity:.45;
+  animation:starsSlow 180s linear infinite;
+}
+
+/* MID STARS */
+.space::after{
+  content:"";
+  position:absolute;
+  inset:-200%;
+  background:
+    radial-gradient(2px 2px at 15% 25%, #fff, transparent),
+    radial-gradient(2px 2px at 35% 75%, #6de2ff, transparent),
+    radial-gradient(2px 2px at 65% 45%, #fff, transparent),
+    radial-gradient(2px 2px at 85% 85%, #fff, transparent);
+  background-size:220px 220px;
+  opacity:.65;
+  animation:starsFast 90s linear infinite;
+}
+
+@keyframes starsSlow{to{transform:translateY(-1000px)}}
+@keyframes starsFast{to{transform:translateY(-2000px)}}
+
+/* ================= NAVBAR ================= */
+nav{
+  position:fixed;
+  top:16px;
+  left:50%;
+  transform:translateX(-50%);
+  width:calc(100% - 32px);
+  max-width:1250px;
+  padding:20px 34px;
+  backdrop-filter:blur(18px);
+  background:var(--glass);
+  border-radius:999px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:100;
+}
+
+.logo{font-weight:900;font-size:24px}
+.logo span{color:var(--accent)}
+
+.nav{display:flex;gap:16px}
+.nav a{
+  padding:14px 22px;
+  border-radius:999px;
+  font-size:15px;
+  font-weight:600;
+  color:white;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,.15);
+  transition:.3s;
+}
+.nav a:hover{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+
+/* ================= SECTIONS ================= */
+section{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:140px 20px 80px;
+}
+
+/* ================= HERO ================= */
+.hero{
+  width:100%;
+  max-width:1200px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+
+.hero-text{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.hero h1{font-size:54px;line-height:1.1}
+.hero h1 span{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  margin-top:18px;
+  color:var(--muted);
+  max-width:520px;
+  font-size:17px;
+}
+
+/* ================= AVATAR ================= */
+.avatar-container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.avatar-border{
+  width:280px;
+  height:280px;
+  padding:8px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.avatar{
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+/* ================= SHOOTING STAR (HEAD LEADS) ================= */
+.shooting-star{
+  position:fixed;
+  width:180px;
+  height:2px;
+
+  /* HEAD on LEFT, tail fades RIGHT */
+  background:linear-gradient(
+    90deg,
+    #fff,
+    rgba(255,255,255,.8),
+    transparent
+  );
+
+  filter:drop-shadow(0 0 10px white);
+  pointer-events:none;
+  animation:shootLeft 4s linear forwards;
+}
+
+@keyframes shootLeft{
+  from{transform:translate(0,0);opacity:1}
+  to{transform:translate(-1000px,250px);opacity:0}
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  .nav{gap:8px}
+  .nav a{padding:10px 14px;font-size:14px}
+
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+    gap:50px;
+  }
+
+  .hero-text{align-items:center}
+  .hero h1{font-size:42px}
+
+  .avatar-border{width:240px;height:240px}
+  .avatar{width:220px;height:220px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="space" id="space"></div>
+
+<nav>
+  <div class="logo">Giridhar <span>K R</span></div>
+  <div class="nav">
+    <a href="#home">Home</a>
+    <a href="#achievements">Achievements</a>
+    <!-- <a href="#projects">Projects</a> -->
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+
+  </div>
+</nav>
+
+<section id="home">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Hi, I'm <span>Giridhar K R</span></h1>
+      <p>Machine Learning Engineer specializing in building end-to-end ML pipelines, from data preprocessing and model training to optimized deployment on edge and server environments.
+Passionate about transforming complex data into scalable, real-world AI solutions.</p>
+    </div>
+
+    <div class="avatar-container">
+      <div class="avatar-border">
+        <img src="profile.jpg" class="avatar" alt="Profile">
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ================= EXPERIENCE SECTION ================= */
+#experience{
+  position: relative;
+  padding: 120px 20px;
+}
+
+#experience .wrap{
+  max-width: 1100px;
+  margin: auto;
+}
+
+#experience h2{
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  text-align: center;
+  margin-bottom: 60px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= EXPERIENCE GRID ================= */
+.experience-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+}
+
+/* ================= EXPERIENCE CARD ================= */
+.experience-card{
+  position: relative;
+  padding: 30px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.08),
+    rgba(255,255,255,0.02)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: transform .4s ease, box-shadow .4s ease;
+  overflow: hidden;
+}
+
+/* soft glow */
+.experience-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top left,
+    rgba(255,46,91,0.25),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.experience-card:hover{
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+
+.experience-card:hover::before{
+  opacity: 1;
+}
+
+/* ================= CONTENT ================= */
+.experience-card h3{
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.experience-meta{
+  font-size: 0.9rem;
+  color: var(--accent2);
+  margin-bottom: 14px;
+}
+
+.experience-card p{
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 600px){
+  #experience{
+    padding: 90px 16px;
+  }
+}
+</style>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>💼 Experience</h2>
+
+    <div class="experience-grid">
+
+      <div class="experience-card">
+        <h3>Engineer — Ignitarium</h3>
+        <div class="experience-meta">
+          Jun 2025 – Present · Bangalore, India (Hybrid)
+        </div>
+        <p>
+          Working on Python-based AI/ML pipelines, Git-driven development
+          workflows, and scalable system design for production-grade
+          applications.
+        </p>
+      </div>
+
+      <div class="experience-card">
+        <h3>Associate Engineer — Ignitarium</h3>
+        <div class="experience-meta">
+          Aug 2024 – Jun 2025
+        </div>
+        <p>
+          Contributed to embedded AI and robotics solutions using Python and
+          ROS 2, focusing on real-world deployment and system integration.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* ================= SKILLS SECTION ================= */
+#skills{
+  position: relative;
+  padding: 120px 20px;
+}
+
+#skills .wrap{
+  max-width: 1200px;
+  margin: auto;
+}
+
+#skills h2{
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  text-align: center;
+  margin-bottom: 60px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= SKILLS GRID ================= */
+.skills-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+}
+
+/* ================= SKILL CARD ================= */
+.skill-card{
+  position: relative;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.08),
+    rgba(255,255,255,0.02)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: transform .4s ease, box-shadow .4s ease;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* glow overlay (CLICK-SAFE) */
+.skill-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top right,
+    rgba(255,46,91,0.25),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none; /* 🔑 critical fix */
+}
+
+.skill-card:hover{
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+
+.skill-card:hover::before{
+  opacity: 1;
+}
+
+/* ================= CONTENT ================= */
+.skill-card h3{
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+  color: #fff;
+}
+
+.skill-card p{
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 600px){
+  #skills{
+    padding: 90px 16px;
+  }
+}
+</style>
+
+<style>
+/* ================= SKILLS SECTION ================= */
+#skills{
+  position: relative;
+  padding: 120px 20px;
+}
+
+#skills .wrap{
+  max-width: 1200px;
+  margin: auto;
+}
+
+#skills h2{
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  text-align: center;
+  margin-bottom: 60px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= SKILLS GRID ================= */
+.skills-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+}
+
+/* ================= SKILL CARD ================= */
+.skill-card{
+  position: relative;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.08),
+    rgba(255,255,255,0.02)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: transform .4s ease, box-shadow .4s ease;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* glow overlay (CLICK-SAFE) */
+.skill-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top right,
+    rgba(255,46,91,0.25),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+
+.skill-card:hover{
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+
+.skill-card:hover::before{
+  opacity: 1;
+}
+
+/* ================= CONTENT ================= */
+.skill-card h3{
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+  color: #fff;
+}
+
+.skill-card p{
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 600px){
+  #skills{
+    padding: 90px 16px;
+  }
+}
+</style>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>🧠 Skills</h2>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <h3>Programming Languages</h3>
+        <p>Python · C · C++</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Data Structures & Algorithms</h3>
+        <p>
+          Arrays · Linked Lists · Stacks · Queues · Trees · Graphs ·
+          Hashing · Sorting · Searching · Time & Space Complexity
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Object-Oriented Programming</h3>
+        <p>
+          Encapsulation · Inheritance · Polymorphism · Abstraction ·
+          Design Principles · Clean Code Practices
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Python & Data Stack</h3>
+        <p>
+          Pandas · NumPy · Matplotlib ·
+          Data Analysis · Scientific Computing
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Machine Learning</h3>
+        <p>
+          Model Training · Inference Pipelines ·
+          Data Preprocessing · Evaluation
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>MLOps</h3>
+        <p>
+          Training Pipelines · Model Optimization ·
+          Deployment Workflows · Experiment Tracking
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Cloud – AWS</h3>
+        <p>
+          EC2 · S3 · ECR · CloudWatch ·
+          SageMaker · SageMaker AI
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Linux & Shell</h3>
+        <p>
+          Linux · Shell Scripting · Command-line Tools ·
+          Process & File System Management
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Version Control</h3>
+        <p>
+          Git · GitHub · GitLab
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Databases</h3>
+        <p>
+          SQL · Query Writing · Joins · Aggregations
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<style>
+/* ================= ACHIEVEMENTS SECTION ================= */
+#achievements{
+  position: relative;
+  padding: 120px 20px;
+}
+
+#achievements .wrap{
+  max-width: 1200px;
+  margin: auto;
+}
+
+#achievements h2{
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  text-align: center;
+  margin-bottom: 60px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= GRID ================= */
+.achievements-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+/* ================= CARD ================= */
+.achievement-card{
+  position: relative;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.08),
+    rgba(255,255,255,0.02)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: transform .4s ease, box-shadow .4s ease;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* glow overlay (CLICK-SAFE) */
+.achievement-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top left,
+    rgba(109,226,255,0.25),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+
+.achievement-card:hover{
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+
+.achievement-card:hover::before{
+  opacity: 1;
+}
+
+/* ================= CONTENT ================= */
+.achievement-type{
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 10px;
+}
+
+.achievement-card h3{
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.achievement-card p{
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 600px){
+  #achievements{
+    padding: 90px 16px;
+  }
+}
+</style>
+
+<section id="achievements">
+  <div class="wrap">
+    <h2>🏆 Achievements & Certifications</h2>
+
+    <div class="achievements-grid">
+
+      <!-- Award -->
+      <div class="achievement-card">
+        <div class="achievement-type">Award</div>
+        <h3>Hi-Fi Champion Award</h3>
+        <p>
+          Awarded at Ignitarium for exceptional teamwork, collaboration,
+          and coordination during project execution, demonstrating strong
+          teamwork and communication skills.
+        </p>
+      </div>
+
+      <!-- Academic Achievement -->
+      <div class="achievement-card">
+        <div class="achievement-type">Academic Achievement</div>
+        <h3>First Class Performer</h3>
+        <p>
+          Consistently achieved First Class or Distinction throughout
+          academic studies, reflecting strong fundamentals and sustained
+          academic excellence.
+        </p>
+      </div>
+
+
+      <!-- Certification -->
+      <div class="achievement-card">
+        <div class="achievement-type">Certification</div>
+        <h3>Azure AI Fundamentals</h3>
+        <p>
+          Certified in core AI concepts, machine learning workloads,
+          and responsible AI principles on Microsoft Azure.
+        </p>
+      </div>
+
+      <div class="achievement-card">
+        <div class="achievement-type">Certification</div>
+        <h3>Python</h3>
+        <p>
+          Certification in Python programming, covering fundamentals,
+          data structures, OOP, and practical coding skills.
+        </p>
+      </div>
+
+
+
+    </div>
+  </div>
+</section>
+
+
+<style>
+/* ================= CONTACT SECTION ================= */
+#contact{
+  position: relative;
+  padding: 120px 20px;
+}
+
+#contact .wrap{
+  max-width: 900px;
+  margin: auto;
+}
+
+#contact h2{
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  text-align: center;
+  margin-bottom: 60px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= CONTACT CARD ================= */
+.contact-card{
+  position: relative;
+  padding: 40px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.08),
+    rgba(255,255,255,0.02)
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  display: grid;
+  gap: 22px;
+  text-align: center;
+  transition: transform .4s ease, box-shadow .4s ease;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* glow overlay (CLICK-SAFE) */
+.contact-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top,
+    rgba(109,226,255,0.25),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none; /* 🔑 critical fix */
+}
+
+.contact-card:hover{
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+
+.contact-card:hover::before{
+  opacity: 1;
+}
+
+/* ================= CONTENT ================= */
+.contact-item{
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.contact-item span{
+  color: #fff;
+}
+
+/* ================= LINKS ================= */
+.contact-links{
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2; /* extra safety */
+}
+
+.contact-links a{
+  padding: 10px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 0.95rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.contact-links a:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(109,226,255,.45);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 600px){
+  #contact{
+    padding: 90px 16px;
+  }
+}
+</style>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>📬 Contact</h2>
+
+    <div class="contact-card">
+      <div class="contact-item">
+        📍 <span>Bangalore, India</span>
+      </div>
+
+      <div class="contact-item">
+        📞 <span>+91 63615 68656</span>
+      </div>
+
+      <div class="contact-item">
+        📧 <span>giridharkr2428@gmail.com</span>
+      </div>
+
+      <div class="contact-links">
+        <a
+          href="https://www.linkedin.com/in/giridhar-kr-21b57a21b/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+
+        <a
+          href="https://github.com/Giridharkr051"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+/* ================= SHOOTING STARS ================= */
+document.addEventListener("click",e=>{
+  const s=document.createElement("div");
+  s.className="shooting-star";
+  s.style.left=e.clientX+"px";
+  s.style.top=e.clientY+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),4000);
+});
+
+setInterval(()=>{
+  const s=document.createElement("div");
+  s.className="shooting-star";
+  s.style.left=innerWidth+"px";
+  s.style.top=Math.random()*innerHeight/2+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),4000);
+},7000);
+</script>
+
+</body>
+</html>
